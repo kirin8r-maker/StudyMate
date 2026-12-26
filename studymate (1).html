@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StudyMate - مساحة بسيطة لتنظيم الدراسة والمراجعة.">
+<title>StudyMate | رفيق الدراسة</title>
+<style>
+:root{
+  --bg:#f5f6f8;--surface:#fff;--surface-2:#f0f2f5;--text:#20242b;
+  --muted:#7b8491;--line:#e7e9ee;--accent:#5367d9;--accent-soft:#edf0ff;
+  --green:#23866b;--shadow:0 10px 30px rgba(28,36,58,.06);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh;max-width:1500px;margin:auto}
+.sidebar{background:#fff;border-left:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:bold;font-size:20px}
+.brand strong{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.nav{display:grid;gap:7px}
+.nav button{border:0;background:transparent;text-align:right;padding:13px 14px;border-radius:12px;color:#626b78;display:flex;align-items:center;gap:12px}
+.nav button.active,.nav button:hover{background:var(--accent-soft);color:var(--accent);font-weight:bold}
+.nav .ico{width:22px;text-align:center;font-size:17px}
+.side-note{margin-top:auto;background:#f7f8fc;border:1px solid var(--line);padding:15px;border-radius:15px;color:var(--muted);font-size:12px;line-height:1.8}
+main{padding:30px 36px 50px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.eyebrow{font-size:12px;color:var(--muted);margin-bottom:7px}
+h1{font-size:25px;margin:0 0 7px}.subtitle{color:var(--muted);font-size:13px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.date-pill,.avatar{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--muted);font-size:12px}
+.avatar{width:42px;height:42px;padding:0;display:grid;place-items:center;background:#e9ecff;color:var(--accent);font-weight:bold}
+.page{display:none}.page.active{display:block}
+.welcome{background:linear-gradient(115deg,#4d61d0,#7181e6);color:#fff;border-radius:22px;padding:25px 27px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow);margin-bottom:22px}
+.welcome h2{font-size:20px;margin:0 0 9px}.welcome p{margin:0;color:#e7eaff;font-size:13px;line-height:1.8}
+.welcome-mark{font-size:48px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat,.panel,.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:33px;height:33px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-size:16px}
+.stat strong{display:block;font-size:25px;margin:12px 0 4px}.stat small{color:var(--muted);font-size:11px}
+.content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.panel{padding:19px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.panel h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:#fff;font-size:12px;font-weight:bold}
+.btn.secondary{background:var(--accent-soft);color:var(--accent)}
+.btn.ghost{background:var(--surface-2);color:var(--text)}
+.task-list,.schedule-list{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:10px;padding:11px;background:#fafbfc;border:1px solid var(--line);border-radius:12px}
+.task input{accent-color:var(--accent);width:16px;height:16px}.task span{font-size:13px;flex:1}.task.done span{text-decoration:line-through;color:#9aa1ab}
+.task small{color:var(--muted);font-size:10px}
+.schedule-item{display:flex;gap:13px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.schedule-item:last-child{border:0}.time{min-width:67px;color:var(--accent);font-size:12px;font-weight:bold}
+.subject{font-size:13px;font-weight:bold}.subject small{display:block;color:var(--muted);font-weight:normal;margin-top:5px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{padding:17px;text-align:right;cursor:pointer;transition:.2s}
+.feature:hover{transform:translateY(-2px);border-color:#cbd1ff}
+.feature .feature-icon{font-size:22px;margin-bottom:12px}.feature strong{display:block;font-size:13px;margin-bottom:6px}.feature p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.section-title{font-size:18px;margin:0 0 7px}.section-desc{font-size:12px;color:var(--muted);margin:0 0 20px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.field{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--text);outline:none;min-width:0}
+.field:focus{border-color:#9aa6f3;box-shadow:0 0 0 3px var(--accent-soft)}
+.task-form{display:flex;gap:8px;margin-bottom:15px}.task-form .field{flex:1}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px;background:#fafbfc;border-radius:12px}
+.flashcard{background:linear-gradient(135deg,#f0f2ff,#fff);border:1px solid #dfe3ff;border-radius:18px;padding:35px 20px;text-align:center;min-height:170px;display:grid;place-items:center;margin-bottom:12px}
+.flashcard strong{font-size:20px}.flashcard small{display:block;color:var(--muted);margin-top:10px}
+.quiz-option{display:block;width:100%;text-align:right;padding:13px;margin:9px 0;border:1px solid var(--line);background:white;border-radius:11px;color:var(--text)}
+.quiz-option:hover{border-color:var(--accent);background:var(--accent-soft)}
+.timer{text-align:center;padding:30px 10px}.timer-number{font-size:62px;font-weight:bold;letter-spacing:2px;color:var(--accent);margin:12px 0}
+.progress{height:8px;background:#eceef4;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .3s}
+footer{text-align:center;color:#a0a6b0;font-size:11px;padding:24px 0 0}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;padding:12px 14px;border-left:0;border-bottom:1px solid var(--line);gap:10px}.brand{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:10px 12px;font-size:12px}.nav .ico{width:auto} .side-note{display:none}main{padding:22px 16px 35px}.content-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.features{grid-template-columns:1fr 1fr}.welcome{padding:20px}.welcome-mark{font-size:35px}.date-pill{display:none}h1{font-size:21px}.task-form{flex-wrap:wrap}.task-form .field{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">S</div><div><strong>StudyMate</strong><small>رفيق رحلتك الدراسية</small></div></div>
+  <nav class="nav" aria-label="القائمة الرئيسية">
+    <button class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
+    <button data-page="tasks"><span class="ico">✓</span>مهامي</button>
+    <button data-page="schedule"><span class="ico">▦</span>جدولي</button>
+    <button data-page="review"><span class="ico">▤</span>المراجعة</button>
+    <button data-page="focus"><span class="ico">◷</span>وقت التركيز</button>
+  </nav>
+  <div class="side-note">مساحة هادئة لتنظيم المحاضرات والمهام والمراجعة، خطوة صغيرة كل يوم تصنع فرقًا.</div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">مساحتك الدراسية</div><h1 id="pageTitle">مرحبًا بك في StudyMate</h1><div class="subtitle" id="todayText">ابدأ يومك بخطة بسيطة وواضحة.</div></div>
+    <div class="top-actions"><div class="date-pill" id="datePill"></div><div class="avatar">S</div></div>
+  </header>
+
+  <section class="page active" id="home">
+    <div class="welcome"><div><h2>كل إنجاز يبدأ بخطوة ✨</h2><p>رتّب أولوياتك، تابع تقدمك، وخذ وقتك في التعلّم.<br>أنت من يحدد إيقاع يومك.</p></div><div class="welcome-mark">📚</div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top"><span>المهام المكتملة</span><span class="stat-icon">✓</span></div><strong id="doneCount">0</strong><small>من إجمالي مهامك</small></div>
+      <div class="stat"><div class="stat-top"><span>المهام المتبقية</span><span class="stat-icon">◷</span></div><strong id="leftCount">0</strong><small>يمكنك إنجازها بالتدريج</small></div>
+      <div class="stat"><div class="stat-top"><span>نسبة الإنجاز</span><span class="stat-icon">↗</span></div><strong id="percentCount">0%</strong><div class="progress"><span id="progressBar"></span></div></div>
+    </div>
+    <div class="content-grid">
+      <div class="panel"><div class="panel-head"><h3>مهامي القادمة</h3><button class="btn secondary" onclick="showPage('tasks')">عرض الكل</button></div><div class="task-list" id="homeTasks"></div></div>
+      <div class="panel"><div class="panel-head"><h3>نظرة على الجدول</h3><button class="btn secondary" onclick="showPage('schedule')">جدولي</button></div><div class="schedule-list" id="homeSchedule"></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>مساحات الدراسة</h3><span class="muted">اختر ما تريد إنجازه</span></div><div class="features">
+      <div class="feature" onclick="showPage('tasks')"><div class="feature-icon">📝</div><strong>قائمة المهام</strong><p>أضف واجباتك وتابع ما أنجزته.</p></div>
+      <div class="feature" onclick="showPage('schedule')"><div class="feature-icon">🗓️</div><strong>الجدول الدراسي</strong><p>نظّم محاضراتك خلال الأسبوع.</p></div>
+      <div class="feature" onclick="showPage('review')"><div class="feature-icon">🧠</div><strong>بطاقات المراجعة</strong><p>اختبر تذكّرك للمفاهيم الأساسية.</p></div>
+    </div></div>
+  </section>
+
+  <section class="page" id="tasks">
+    <h2 class="section-title">مهامي</h2><p class="section-desc">اكتب المهمة التالية التي تريد إنجازها.</p>
+    <form class="task-form" id="taskForm"><input class="field" id="taskInput" placeholder="مثال: مراجعة محاضرة علم النفس..." maxlength="90" required><button class="btn">إضافة مهمة</button></form>
+    <div class="panel"><div class="panel-head"><h3>قائمة المهام</h3><span class="muted" id="taskTotal"></span></div><div class="task-list" id="allTasks"></div></div>
+  </section>
+
+  <section class="page" id="schedule">
+    <h2 class="section-title">جدولي الدراسي</h2><p class="section-desc">نموذج أولي قابل للتعديل والإضافة.</p>
+    <form class="task-form" id="scheduleForm">
+      <input class="field" id="subjectInput" placeholder="اسم المحاضرة" maxlength="60" required>
+      <select class="field" id="dayInput"><option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select>
+      <input class="field" id="timeInput" type="time" value="09:00" required>
+      <button class="btn">إضافة</button>
+    </form>
+    <div class="panel"><div class="panel-head"><h3>المحاضرات المسجلة</h3><span class="muted">حسب اليوم</span></div><div class="schedule-list" id="allSchedule"></div></div>
+  </section>
+
+  <section class="page" id="review">
+    <h2 class="section-title">بطاقات المراجعة</h2><p class="section-desc">اقرأ السؤال وحاول تذكّر الإجابة، ثم اكشفها.</p>
+    <div class="panel">
+      <div class="panel-head"><h3 id="cardCounter">البطاقة 1</h3><span class="muted">مراجعة سريعة</span></div>
+      <div class="flashcard"><div><strong id="cardQuestion"></strong><small id="cardAnswer" hidden></small></div></div>
+      <div class="toolbar"><button class="btn" id="revealBtn">إظهار الإجابة</button><button class="btn secondary" id="nextCard">البطاقة التالية ←</button></div>
+    </div>
+    <div class="panel"><h3 style="margin:0 0 10px;font-size:14px">أضف بطاقة خاصة بك</h3>
+      <form class="task-form" id="cardForm"><input class="field" id="questionInput" placeholder="السؤال" required maxlength="120"><input class="field" id="answerInput" placeholder="الإجابة" required maxlength="180"><button class="btn">حفظ البطاقة</button></form>
+      <div class="muted">تُحفظ البطاقات على هذا الجهاز في المتصفح.</div>
+    </div>
+  </section>
+
+  <section class="page" id="focus">
+    <h2 class="section-title">وقت التركيز</h2><p class="section-desc">جلسة هادئة تساعدك على تخصيص وقت لمهمة واحدة.</p>
+    <div class="panel timer">
+      <div class="muted">جلسة تركيز</div><div class="timer-number" id="timerDisplay">25:00</div>
+      <div class="toolbar" style="justify-content:center"><button class="btn" id="startTimer">ابدأ</button><button class="btn secondary" id="pauseTimer">إيقاف مؤقت</button><button class="btn ghost" id="resetTimer">إعادة</button></div>
+      <div class="muted" style="margin-top:12px">المدة بالدقائق</div><input class="field" id="durationInput" type="number" min="1" max="90" value="25" style="width:100px;text-align:center;margin-top:8px">
+    </div>
+  </section>
+  <footer>StudyMate · مشروع تعليمي مفتوح المصدر قيد التطوير</footer>
+</main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const defaultTasks = [
+ {id:1,text:"مراجعة محاضرة اليوم",done:false},
+ {id:2,text:"ترتيب ملخص الأسبوع",done:false},
+ {id:3,text:"حل أسئلة المراجعة",done:true}
+];
+const defaultSchedule = [
+ {id:1,day:"الأحد",time:"09:00",subject:"مدخل إلى علم النفس"},
+ {id:2,day:"الإثنين",time:"11:00",subject:"علم النفس النمو"},
+ {id:3,day:"الأربعاء",time:"10:00",subject:"القياس والتقويم"}
+];
+const defaultCards = [
+ {q:"ما المقصود بعلم النفس؟",a:"هو العلم الذي يدرس السلوك والعمليات العقلية دراسة علمية."},
+ {q:"ما المقصود بالتعلّم؟",a:"تغيّر شبه دائم في السلوك أو المعرفة نتيجة الخبرة أو الممارسة."},
+ {q:"ما معنى الثبات في القياس؟",a:"اتساق نتائج أداة القياس عند تكرار تطبيقها في ظروف متشابهة."}
+];
+function load(key,fallback){try{return JSON.parse(localStorage.getItem("studymate_"+key)) ?? fallback}catch{return fallback}}
+function save(key,value){localStorage.setItem("studymate_"+key,JSON.stringify(value))}
+let tasks=load("tasks",defaultTasks), schedule=load("schedule",defaultSchedule), cards=load("cards",defaultCards), cardIndex=0;
+const pageNames={home:"مرحبًا بك في StudyMate",tasks:"مهامي",schedule:"جدولي الدراسي",review:"بطاقات المراجعة",focus:"وقت التركيز"};
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ $("pageTitle").textContent=pageNames[id]; window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function renderTasks(){
+ const open=tasks.filter(t=>!t.done),done=tasks.filter(t=>t.done);
+ $("doneCount").textContent=done.length;$("leftCount").textContent=open.length;
+ const pct=tasks.length?Math.round(done.length/tasks.length*100):0;
+ $("percentCount").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+ $("taskTotal").textContent=tasks.length+" مهام";
+ const makeTask=t=>`<label class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})"><span>${escapeHtml(t.text)}</span><button type="button" class="muted" style="border:0;background:none" aria-label="حذف" onclick="deleteTask(${t.id})">✕</button></label>`;
+ $("allTasks").innerHTML=tasks.length?tasks.map(makeTask).join(""):'<div class="empty">لا توجد مهام بعد. أضف مهمتك الأولى.</div>';
+ $("homeTasks").innerHTML=(open.slice(0,3).length?open.slice(0,3).map(makeTask).join(""):'<div class="empty">أحسنت! لا توجد مهام متبقية.</div>');
+}
+function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save("tasks",tasks);renderTasks()}
+function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);save("tasks",tasks);renderTasks()}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();const text=$("taskInput").value.trim();if(!text)return;tasks.unshift({id:Date.now(),text,done:false});save("tasks",tasks);$("taskInput").value="";renderTasks()});
+function renderSchedule(){
+ const dayOrder=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ const sorted=[...schedule].sort((a,b)=>dayOrder.indexOf(a.day)-dayOrder.indexOf(b.day)||a.time.localeCompare(b.time));
+ const item=s=>`<div class="schedule-item"><div class="time">${s.day}<br>${s.time}</div><div class="subject">${escapeHtml(s.subject)}<small>محاضرة دراسية</small></div><button class="muted" style="margin-right:auto;border:0;background:none" onclick="deleteSchedule(${s.id})" aria-label="حذف">✕</button></div>`;
+ $("allSchedule").innerHTML=sorted.length?sorted.map(item).join(""):'<div class="empty">لم تضف محاضرات بعد.</div>';
+ $("homeSchedule").innerHTML=sorted.slice(0,3).map(item).join("")||'<div class="empty">أضف محاضراتك لتظهر هنا.</div>';
+}
+function deleteSchedule(id){schedule=schedule.filter(s=>s.id!==id);save("schedule",schedule);renderSchedule()}
+$("scheduleForm").addEventListener("submit",e=>{e.preventDefault();schedule.push({id:Date.now(),subject:$("subjectInput").value.trim(),day:$("dayInput").value,time:$("timeInput").value});save("schedule",schedule);$("subjectInput").value="";renderSchedule()});
+function renderCard(){if(!cards.length){$("cardQuestion").textContent="أضف أول بطاقة لك";$("cardAnswer").hidden=true;return}
+ const c=cards[cardIndex%cards.length];$("cardCounter").textContent=`البطاقة ${cardIndex%cards.length+1} من ${cards.length}`;$("cardQuestion").textContent=c.q;$("cardAnswer").textContent=c.a;$("cardAnswer").hidden=true;$("revealBtn").textContent="إظهار الإجابة"}
+$("revealBtn").addEventListener("click",()=>{$("cardAnswer").hidden=!$("cardAnswer").hidden;$("revealBtn").textContent=$("cardAnswer").hidden?"إظهار الإجابة":"إخفاء الإجابة"});
+$("nextCard").addEventListener("click",()=>{if(cards.length)cardIndex=(cardIndex+1)%cards.length;renderCard()});
+$("cardForm").addEventListener("submit",e=>{e.preventDefault();cards.push({q:$("questionInput").value.trim(),a:$("answerInput").value.trim()});save("cards",cards);$("questionInput").value="";$("answerInput").value="";cardIndex=cards.length-1;renderCard()});
+let remaining=25*60,timer=null;
+function showTimer(){const m=Math.floor(remaining/60),s=remaining%60;$("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+$("startTimer").addEventListener("click",()=>{if(timer)return;timer=setInterval(()=>{remaining--;showTimer();if(remaining<=0){clearInterval(timer);timer=null;alert("انتهت جلسة التركيز. أحسنت!");}},1000)});
+$("pauseTimer").addEventListener("click",()=>{clearInterval(timer);timer=null});
+$("resetTimer").addEventListener("click",()=>{clearInterval(timer);timer=null;remaining=Math.max(1,Math.min(90,Number($("durationInput").value)||25))*60;showTimer()});
+$("durationInput").addEventListener("change",()=>{clearInterval(timer);timer=null;remaining=Math.max(1,Math.min(90,Number($("durationInput").value)||25))*60;showTimer()});
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const now=new Date();$("datePill").textContent=new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long"}).format(now);
+$("todayText").textContent="هذه مساحتك لتنظيم يومك الدراسي.";
+renderTasks();renderSchedule();renderCard();showTimer();
+</script>
+</body>
+</html>
